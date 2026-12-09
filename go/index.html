@@ -83,11 +83,24 @@
         document.getElementById('play-store').href = android;
         if (creator && creator.code) {
           var code = creator.code;
-          var iosRedeem = appleRedeem(code);
           // Android goes to the listing. Its referrer credits the creator and unlocks the free month in the app.
-          document.getElementById('app-store').href = iosRedeem;
           if (isIOS) {
-            window.location.replace(iosRedeem);
+            // Since app 1.1.6 the iPhone app asks for the creator code on first launch and applies the free month
+            // when Monthly is chosen. So nothing is redeemed here (Apple's redeem page asks for a payment method
+            // before the app is even installed): the button copies the code and opens the App Store listing.
+            document.getElementById('code').textContent = code;
+            document.getElementById('code-label').textContent = T.iosLabel;
+            document.getElementById('code-hint').textContent = T.iosHint;
+            document.getElementById('code-line').hidden = false;
+            document.querySelector('#code-line .copy-btn').style.display = 'none';
+            var goIos = document.getElementById('copy-go');
+            goIos.textContent = T.iosGo;
+            goIos.href = ios;
+            goIos.addEventListener('click', function (event) {
+              event.preventDefault();
+              copyText(code).then(function () { window.location.href = ios; }, function () { window.location.href = ios; });
+            });
+            document.getElementById('copy-wrap').hidden = false;
             return;
           }
           if (isAndroid) {
@@ -130,9 +143,9 @@
 
       var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
       var T = {
-        en: { title: 'Get ExpiryPal', sub: 'Know before it expires. ExpiryPal reminds you before things run out.', label: 'Your offer code', hint: 'The first month of Monthly is free. The monthly price starts afterwards unless you cancel.', button: 'Redeem offer code', copied: 'Code copied', copy: 'Copy', done: 'Copied', playGo: 'Copy code and open Google Play', playHint: 'On Android: install ExpiryPal, choose Monthly, then in Google Play checkout tap the arrow next to the payment method, tap Redeem and paste the code.', androidLabel: 'Your first month is free', androidHint: 'Install ExpiryPal from this link and choose Monthly in the app. The free month is applied automatically, no code needed. The monthly price starts afterwards unless you cancel.', androidGo: 'Get it on Google Play' },
-        sr: { title: 'Preuzmi ExpiryPal', sub: 'Saznaj pre nego što istekne. ExpiryPal te podseti na vreme.', label: 'Tvoj kod ponude', hint: 'Prvi mesec Monthly plana je besplatan. Onda počinje mesečna cena, osim ako ne otkažeš.', button: 'Iskoristi kod ponude', copied: 'Kod je kopiran', copy: 'Kopiraj', done: 'Kopirano', playGo: 'Kopiraj kod i otvori Google Play', playHint: 'Na Androidu: instaliraj ExpiryPal, izaberi Monthly, pa u Google Play plaćanju dodirni strelicu pored načina plaćanja, dodirni Iskoristi i nalepi kod.', androidLabel: 'Prvi mesec je besplatan', androidHint: 'Instaliraj ExpiryPal preko ovog linka i u aplikaciji izaberi Monthly. Besplatan mesec se primenjuje automatski, kod nije potreban. Onda počinje mesečna cena, osim ako ne otkažeš.', androidGo: 'Preuzmi sa Google Play' },
-        ru: { title: 'Скачать ExpiryPal', sub: 'Узнай, пока не истекло. ExpiryPal напомнит вовремя.', label: 'Ваш код предложения', hint: 'Первый месяц месячной подписки бесплатный. Затем начнётся помесячная оплата, если не отменить.', button: 'Активировать код предложения', copied: 'Код скопирован', copy: 'Копировать', done: 'Скопировано', playGo: 'Скопировать код и открыть Google Play', playHint: 'На Android: установите ExpiryPal, выберите месячную подписку, затем при оплате в Google Play нажмите стрелку рядом со способом оплаты, нажмите «Активировать» и вставьте код.', androidLabel: 'Первый месяц бесплатно', androidHint: 'Установите ExpiryPal по этой ссылке и выберите месячную подписку в приложении. Бесплатный месяц применится автоматически, код не нужен. Затем начнётся помесячная оплата, если не отменить.', androidGo: 'Скачать в Google Play' }
+        en: { title: 'Get ExpiryPal', sub: 'Know before it expires. ExpiryPal reminds you before things run out.', label: 'Your offer code', hint: 'The first month of Monthly is free. The monthly price starts afterwards unless you cancel.', button: 'Redeem offer code', copied: 'Code copied', copy: 'Copy', done: 'Copied', playGo: 'Copy code and open Google Play', playHint: 'On Android: install ExpiryPal, choose Monthly, then in Google Play checkout tap the arrow next to the payment method, tap Redeem and paste the code.', androidLabel: 'Your first month is free', androidHint: 'Install ExpiryPal from this link and choose Monthly in the app. The free month is applied automatically, no code needed. The monthly price starts afterwards unless you cancel.', androidGo: 'Get it on Google Play', iosLabel: 'Your first month is free', iosHint: 'Install ExpiryPal, enter this code when the app asks, then choose Monthly. Nothing to pay now.', iosGo: 'Copy code and open App Store' },
+        sr: { title: 'Preuzmi ExpiryPal', sub: 'Saznaj pre nego što istekne. ExpiryPal te podseti na vreme.', label: 'Tvoj kod ponude', hint: 'Prvi mesec Monthly plana je besplatan. Onda počinje mesečna cena, osim ako ne otkažeš.', button: 'Iskoristi kod ponude', copied: 'Kod je kopiran', copy: 'Kopiraj', done: 'Kopirano', playGo: 'Kopiraj kod i otvori Google Play', playHint: 'Na Androidu: instaliraj ExpiryPal, izaberi Monthly, pa u Google Play plaćanju dodirni strelicu pored načina plaćanja, dodirni Iskoristi i nalepi kod.', androidLabel: 'Prvi mesec je besplatan', androidHint: 'Instaliraj ExpiryPal preko ovog linka i u aplikaciji izaberi Monthly. Besplatan mesec se primenjuje automatski, kod nije potreban. Onda počinje mesečna cena, osim ako ne otkažeš.', androidGo: 'Preuzmi sa Google Play', iosLabel: 'Prvi mesec je besplatan', iosHint: 'Instaliraj ExpiryPal, unesi ovaj kod kada te aplikacija pita, pa izaberi Monthly. Sada ne plaćaš ništa.', iosGo: 'Kopiraj kod i otvori App Store' },
+        ru: { title: 'Скачать ExpiryPal', sub: 'Узнай, пока не истекло. ExpiryPal напомнит вовремя.', label: 'Ваш код предложения', hint: 'Первый месяц месячной подписки бесплатный. Затем начнётся помесячная оплата, если не отменить.', button: 'Активировать код предложения', copied: 'Код скопирован', copy: 'Копировать', done: 'Скопировано', playGo: 'Скопировать код и открыть Google Play', playHint: 'На Android: установите ExpiryPal, выберите месячную подписку, затем при оплате в Google Play нажмите стрелку рядом со способом оплаты, нажмите «Активировать» и вставьте код.', androidLabel: 'Первый месяц бесплатно', androidHint: 'Установите ExpiryPal по этой ссылке и выберите месячную подписку в приложении. Бесплатный месяц применится автоматически, код не нужен. Затем начнётся помесячная оплата, если не отменить.', androidGo: 'Скачать в Google Play', iosLabel: 'Первый месяц бесплатно', iosHint: 'Установите ExpiryPal, введите этот код, когда приложение попросит, и выберите месячную подписку. Сейчас платить ничего не нужно.', iosGo: 'Скопировать код и открыть App Store' }
       };
       T = T[lang] || (lang === 'hr' || lang === 'bs' || lang === 'me' ? T.sr : T.en);
       document.querySelector('.center-card h1').textContent = T.title;
