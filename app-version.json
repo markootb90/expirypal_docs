@@ -1,4 +1,5 @@
 {
   "ios": { "min_build": 30 },
-  "android": { "min_build": 31 }
+  "android": { "min_build": 31 },
+  "features": { "trial_reminder": true }
 }
