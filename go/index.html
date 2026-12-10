@@ -101,6 +101,8 @@
               copyText(code).then(function () { window.location.href = ios; }, function () { window.location.href = ios; });
             });
             document.getElementById('copy-wrap').hidden = false;
+            // One flow only: the button above copies the code and opens the App Store, so no store badges.
+            document.querySelector('.stores').style.display = 'none';
             return;
           }
           if (isAndroid) {
@@ -115,6 +117,8 @@
             go.textContent = T.androidGo;
             go.href = android;
             document.getElementById('copy-wrap').hidden = false;
+            // One flow only: the button above opens Google Play with the creator's link.
+            document.querySelector('.stores').style.display = 'none';
             return;
           }
           document.getElementById('code').textContent = code;
