@@ -13,7 +13,7 @@
   <link rel="icon" href="/assets/icon-green.png">
   <link rel="apple-touch-icon" href="/assets/icon-green.png">
   <link rel="preload" href="/assets/fonts/PlusJakartaSans-ExtraBold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=7">
+  <link rel="stylesheet" href="/assets/site.css?v=9">
   <meta name="robots" content="noindex">
   <style>
     .code-row { display: inline-flex; align-items: center; gap: 12px; }
@@ -198,6 +198,29 @@
           finish(match ? { slug: slug, code: match.code } : null);
         })
         .catch(function () { finish({ slug: slug }); });
+    })();
+  </script>
+<script>
+    // Rok's own link (expirypal.app/rok): Rok greets people who came from his episodes.
+    (function () {
+      var c = (new URLSearchParams(location.search).get('c') || '').toLowerCase();
+      if (c !== 'rok') return;
+      var card = document.querySelector('.center-card');
+      if (!card) return;
+      card.classList.add('rk-card');
+      var logo = card.querySelector('.logo');
+      if (logo) logo.outerHTML = '<img class="rkimg" src="/assets/rok/rok_waving.webp" alt="Rok, the ExpiryPal reaper, waving" width="200" height="308">';
+      var h1 = card.querySelector('h1');
+      h1.insertAdjacentHTML('beforebegin', '<div class="from">Rok sent you</div>');
+      h1.textContent = 'Beat Rok to it';
+      var lead = h1.nextElementSibling;
+      if (lead && lead.tagName === 'P') lead.textContent = 'ExpiryPal reminds you before milk, mascara or your passport expire. Rok hates it.';
+      var ig = 'https://www.instagram.com/expirypal_app/';
+      var eps = ['01-the-night-shift', '04-reaper-of-the-year', '08-dear-santa', '10-countdown'];
+      card.insertAdjacentHTML('beforeend', '<div class="eps">' + eps.map(function (e) {
+        return '<a href="' + ig + '" target="_blank" rel="noopener"><img src="/assets/ep/' + e + '.webp" alt="" width="64" height="114" loading="lazy"></a>';
+      }).join('') + '</div><a class="eplink" href="' + ig + '" target="_blank" rel="noopener">Watch Rok\'s episodes →</a>');
+      document.title = 'Rok sent you · ExpiryPal';
     })();
   </script>
 </body>
